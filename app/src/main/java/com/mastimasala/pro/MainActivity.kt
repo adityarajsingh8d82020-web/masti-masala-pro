@@ -55,7 +55,7 @@ class MainActivity : Activity() {
             }
         }
 
-        webView.loadUrl("https://adityarajsingh8d82020-web.github.io/masti-masala-pro/fresh-app/")
+        webView.loadUrl("https://adityarajsingh8d82020-web.github.io/masti-masala-pro/")
     }
 
     override fun onRequestPermissionsResult(
