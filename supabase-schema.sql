@@ -145,4 +145,24 @@ create policy "submit own reports" on public.reports for insert to authenticated
 drop policy if exists "read own reports" on public.reports;
 create policy "read own reports" on public.reports for select to authenticated using (auth.uid() = reporter_id);
 
+
+-- Prevent clients from assigning themselves privileged roles.
+create or replace function public.protect_profile_role()
+returns trigger language plpgsql
+as $
+begin
+ if auth.uid() is not null then
+  if tg_op = 'INSERT' then
+   new.role := 'member';
+  elsif new.role is distinct from old.role then
+   raise exception 'Profile role changes require trusted administrator access';
+  end if;
+ end if;
+ return new;
+end;
+$;
+drop trigger if exists protect_profile_role_trigger on public.profiles;
+create trigger protect_profile_role_trigger before insert or update on public.profiles
+for each row execute procedure public.protect_profile_role();
+
 -- NOTE: assign role=admin only through a trusted SQL/admin process. Never expose service_role keys in the app.
