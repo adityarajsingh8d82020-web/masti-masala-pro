@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100b20"><title>Masti Masala Pro — Fresh Build</title>
+<style>
+:root{color-scheme:dark;--bg:#100b20;--card:#1d1531;--line:#39294e;--pink:#ff5ca8;--gold:#ffc66b;--muted:#b9adc9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#44214f 0,transparent 36%),var(--bg);color:#fff;font:15px system-ui,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:12px 15px;font-weight:750}.primary{background:linear-gradient(110deg,var(--pink),#ff9c75);color:#281025}.soft{background:#302244;color:#fff;border:1px solid var(--line)}header{position:sticky;top:0;background:#100b20ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--line);padding:15px;display:flex;justify-content:space-between;align-items:center;z-index:4}.brand{font-weight:950;font-size:20px}.brand b{color:var(--pink)}main{max-width:950px;margin:auto;padding:18px 15px 100px}.status{padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--gold);background:#211831;overflow-wrap:anywhere}.hero{padding:25px 0}.eyebrow{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(34px,8vw,58px);line-height:1.03;margin:9px 0}.pink{color:var(--pink)}.muted{color:var(--muted);line-height:1.5}.card{background:linear-gradient(145deg,#251a3b,#191228);border:1px solid var(--line);border-radius:19px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{padding:13px;background:#241a37;border:1px solid var(--line);border-radius:14px}.stat strong{display:block;font-size:22px}.stat small{color:var(--muted)}.tabs{display:flex;gap:8px;overflow:auto;padding:12px 0}.tabs button{white-space:nowrap;background:#251b39;color:#ddd}.tabs button.active{background:var(--pink);color:#261022}.page{display:none}.page.active{display:block}input,textarea,select{width:100%;margin:6px 0;padding:13px;background:#100b20;border:1px solid var(--line);border-radius:12px;color:#fff}textarea{min-height:90px}.room{border:1px solid var(--line);border-radius:16px;padding:15px;background:#211831}.room small{color:var(--pink);font-weight:900}.room h3{margin:9px 0 5px}.room p{color:var(--muted);margin:0}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}.hidden{display:none!important}.notice{font-size:12px;color:var(--muted);line-height:1.5}.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#100b20f5;border-top:1px solid var(--line);padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:5}.bottom button{background:none;color:var(--muted);padding:4px;font-size:11px}.bottom button span{display:block;font-size:20px}.bottom button.active{color:var(--pink)}@media(max-width:520px){.grid{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="brand">🌶️ MASTI <b>MASALA PRO</b></div><div class="row" style="flex:0;align-items:center"><span id="coinTop">🪙 0</span><button class="soft" id="accountBtn">Login</button></div></header>
+<main>
+<div class="status" id="status">Starting fresh app…</div>
+<section id="auth" class="card hidden">
+<div class="eyebrow">YOUR ACCOUNT</div><h2>Sign in / Create account</h2>
+<input id="email" type="email" placeholder="Email address" autocomplete="email">
+<input id="password" type="password" placeholder="Password (at least 6 characters)" autocomplete="current-password">
+<div class="row"><button class="primary" id="loginBtn">Sign in</button><button class="soft" id="signupBtn">Create account</button></div>
+<p class="notice">Use your own email. Never share your password or private server keys.</p>
+</section>
+<section id="app">
+<div class="hero"><div class="eyebrow">LIVE • CONNECT • CELEBRATE</div><h1>Your people.<br><span class="pink">Your spotlight.</span></h1><p class="muted">A fresh start for creators, live communities and friends.</p><div class="row"><button class="primary" data-open="live">Explore live rooms</button><button class="soft" data-open="creator">Join as creator</button></div></div>
+<div class="stats"><div class="stat"><strong id="roomCount">0</strong><small>Live rooms</small></div><div class="stat"><strong id="accountRole">Guest</strong><small>Account role</small></div><div class="stat"><strong id="walletCount">0</strong><small>Coins</small></div></div>
+<nav class="tabs"><button class="active" data-tab="home">For You</button><button data-tab="live">Live Rooms</button><button data-tab="chat">Messages</button><button data-tab="wallet">Wallet</button><button data-tab="creator">Host / Agency</button><button data-tab="profile">Profile</button></nav>
+<section class="page active" id="home"><div class="grid"><article class="room"><small>✦ COMMUNITY</small><h3>Meet people</h3><p>Discover live rooms and creators.</p><button class="soft" data-open="live" style="margin-top:12px">Explore</button></article><article class="room"><small>✦ CREATOR PROGRAM</small><h3>Become a host</h3><p>Apply to join the creator community.</p><button class="soft" data-open="creator" style="margin-top:12px">Apply</button></article></div></section>
+<section class="page" id="live"><div class="row" style="align-items:center"><h2>Live rooms</h2><button class="primary" id="newRoom">Create room</button></div><div id="rooms" class="grid"><div class="room">Sign in to load live rooms.</div></div><p class="notice">Actual live video requires a configured streaming provider and host approval. This fresh build does not pretend placeholder rooms are streaming.</p></section>
+<section class="page" id="chat"><div class="card"><h2>Messages</h2><p class="muted">Messaging interface is reserved for the next backend module. No fake messages are shown.</p></div></section>
+<section class="page" id="wallet"><div class="card"><h2>Wallet</h2><div class="stats"><div class="stat"><strong id="coins">0</strong><small>Coins</small></div><div class="stat"><strong id="diamonds">0</strong><small>Diamonds</small></div><div class="stat"><strong>—</strong><small>Withdrawals</small></div></div><p class="notice">Real-money recharge, gifting and withdrawals are disabled until secure payment verification and server-side wallet ledger functions are deployed. Never trust a browser balance for money.</p><button class="soft" id="history">Transaction history</button><div id="transactions" class="muted"></div></div></section>
+<section class="page" id="creator"><div class="card"><h2>Host / Agency application</h2><input id="fullName" placeholder="Full name"><input id="phone" placeholder="Phone number"><select id="appType"><option value="host">Host</option><option value="agency">Agency</option></select><textarea id="details" placeholder="Experience / agency details"></textarea><button class="primary" id="apply">Submit application</button><p class="muted" id="applyResult"></p></div></section>
+<section class="page" id="profile"><div class="card"><h2>My profile</h2><p id="userEmail" class="muted">Not signed in</p><div id="profileFields" class="hidden"><input id="displayName" placeholder="Display name"><textarea id="bio" placeholder="Short bio"></textarea><button class="primary" id="saveProfile">Save profile</button><button class="soft" id="logout" style="margin-left:7px">Sign out</button></div></div></section>
+</section>
+</main>
+<nav class="bottom"><button class="active" data-open="home"><span>⌂</span>Home</button><button data-open="live"><span>◉</span>Live</button><button data-open="chat"><span>▤</span>Chat</button><button data-open="wallet"><span>◈</span>Wallet</button><button data-open="profile"><span>☻</span>Profile</button></nav>
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
+const URL='https://easiybxuywxgchjdujjb.supabase.co';
+const KEY='sb_publishable_w0PVG09DtPaGeBmBd5DBHw_Nx7UmKub';
+const $=id=>document.getElementById(id);
+let supabase=null,currentUser=null;
+function message(s){$('status').textContent=s}
+function page(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.bottom [data-open]').forEach(b=>b.classList.toggle('active',b.dataset.open===name))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.tab)));
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.open)));
+function showAuth(show){$('auth').classList.toggle('hidden',!show);$('accountBtn').textContent=currentUser?'Account':'Login';$('app').classList.toggle('hidden',show&&!currentUser);$('profileFields').classList.toggle('hidden',!currentUser);$('userEmail').textContent=currentUser?.email||'Not signed in'}
+async function refresh(){
+ if(!currentUser)return;
+ const [p,w]=await Promise.all([
+  supabase.from('profiles').select('display_name,bio,role').eq('id',currentUser.id).maybeSingle(),
+  supabase.from('wallets').select('coins,diamonds').eq('user_id',currentUser.id).maybeSingle()
+ ]);
+ if(p.error)message('Profile database error: '+p.error.message);
+ $('displayName').value=p.data?.display_name||currentUser.email.split('@')[0];
+ $('bio').value=p.data?.bio||'';
+ $('accountRole').textContent=p.data?.role||'Member';
+ $('coins').textContent=w.data?.coins??0;$('diamonds').textContent=w.data?.diamonds??0;$('walletCount').textContent=w.data?.coins??0;$('coinTop').textContent='🪙 '+(w.data?.coins??0);
+ const q=await supabase.from('live_rooms').select('id,title,host_name,viewer_count').eq('status','live').order('viewer_count',{ascending:false}).limit(20);
+ if(q.error){message('Rooms database error: '+q.error.message);return}
+ $('roomCount').textContent=q.data.length;$('rooms').replaceChildren();
+ if(!q.data.length){$('rooms').innerHTML='<div class="room">No live rooms yet.</div>';return}
+ for(const room of q.data){const el=document.createElement('article');el.className='room';const tag=document.createElement('small');tag.textContent='● LIVE';const h=document.createElement('h3');h.textContent=room.title;const p=document.createElement('p');p.textContent=(room.host_name||'Creator')+' · '+(room.viewer_count||0)+' watching';el.append(tag,h,p);$('rooms').append(el)}
+}
+async function start(){
+ try{
+  supabase=createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  const {data,error}=await supabase.auth.getSession();if(error)throw error;
+  currentUser=data.session?.user||null;showAuth(!currentUser);
+  message(currentUser?'Connected to Supabase. Welcome back.':'App loaded. Sign in or create an account.');
+  if(currentUser)await refresh();
+  supabase.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;showAuth(!currentUser);if(currentUser)refresh().catch(e=>message(e.message));});
+ }catch(e){console.error(e);showAuth(true);message('Supabase connection failed: '+(e.message||'Network error')+'. The app UI is ready, but backend is unreachable.');}
+}
+$('accountBtn').onclick=()=>showAuth(!currentUser);
+$('loginBtn').onclick=async()=>{const {error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});message(error?'Sign in failed: '+error.message:'Signed in.');};
+$('signupBtn').onclick=async()=>{const {error}=await supabase.auth.signUp({email:$('email').value.trim(),password:$('password').value});message(error?'Signup failed: '+error.message:'Account request sent. Check email if confirmation is enabled.');};
+$('logout').onclick=async()=>{const {error}=await supabase.auth.signOut();message(error?.message||'Signed out.')};
+$('saveProfile').onclick=async()=>{const {error}=await supabase.from('profiles').upsert({id:currentUser.id,display_name:$('displayName').value.trim(),bio:$('bio').value.trim()});message(error?'Save failed: '+error.message:'Profile saved.');};
+$('apply').onclick=async()=>{if(!currentUser){showAuth(true);message('Sign in before applying.');return}const payload={user_id:currentUser.id,full_name:$('fullName').value.trim(),phone:$('phone').value.trim(),application_type:$('appType').value,details:$('details').value.trim()};if(!payload.full_name||!payload.phone){message('Enter your name and phone number.');return}const {error}=await supabase.from('host_agency_applications').insert(payload);$('applyResult').textContent=error?'Application failed: '+error.message:'Application submitted for review.';};
+$('newRoom').onclick=()=>message('Room creation will be activated after host approval and live-stream provider setup.');
+$('history').onclick=async()=>{if(!currentUser)return;const {data,error}=await supabase.from('wallet_transactions').select('transaction_type,amount,status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(20);$('transactions').textContent=error?error.message:(data?.length?data.map(x=>x.transaction_type+' · '+x.amount+' · '+x.status).join(' | '):'No transactions yet.')};
+start();
+</script>
+</body></html>
