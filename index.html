@@ -54,5 +54,21 @@ $('saveProfile').onclick=async()=>{if(!user)return;const payload={id:user.id,dis
 $('applyBtn').onclick=async()=>{if(!user){say('Please sign in first.');$('authView').classList.remove('hidden');return}const payload={user_id:user.id,full_name:$('appName').value.trim(),phone:$('appPhone').value.trim(),application_type:$('appType').value,details:$('appDetails').value.trim()};if(!payload.full_name||!payload.phone){say('Enter your name and phone number.');return}const {error}=await sb.from('host_agency_applications').insert(payload);$('applicationStatus').textContent=error?error.message:'Application submitted for admin review.';};
 $('createRoom').onclick=()=>say('Room creation will be enabled after host approval and streaming provider setup.');
 $('historyBtn').onclick=async()=>{if(!user)return;const {data,error}=await sb.from('wallet_transactions').select('id,transaction_type,amount,status,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(15);$('walletHistory').textContent=error?error.message:(data?.length?data.map(x=>x.transaction_type+' · '+x.amount+' · '+x.status).join(' | '):'No transactions yet.');};
-if(!configured){say('Supabase config required: add your Project URL and anon/public key to index.html.');$('authView').classList.remove('hidden');$('mainView').classList.add('hidden');$('authTop').textContent='Setup';}else{sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);sb.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;authUI();if(user)refresh();});const {data}=await sb.auth.getSession();user=data.session?.user||null;authUI();if(user)await refresh();}
+if(!configured){say('Supabase setup is incomplete.');$('authView').classList.remove('hidden');$('mainView').classList.add('hidden');$('authTop').textContent='Setup';}else{
+ try{
+  say('Checking secure connection…');
+  const health=await fetch(SUPABASE_URL+'/auth/v1/health',{method:'GET',headers:{apikey:SUPABASE_ANON_KEY}});
+  if(!health.ok){say('Supabase responded with HTTP '+health.status+'. Check that this project is active and the Publishable key belongs to it.');}
+  else{say('Supabase server reachable. You can sign in or create an account.');}
+  sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  sb.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;authUI();if(user)refresh().catch(e=>say('Account data error: '+(e?.message||'Unknown error')));});
+  const {data,error}=await sb.auth.getSession();
+  if(error) say('Session error: '+error.message);
+  user=data?.session?.user||null;authUI();if(user)await refresh();
+ }catch(error){
+  console.error('Masti Masala Pro startup error',error);
+  say('Connection error: '+(error?.message||'Unable to reach Supabase')+'. Check internet and confirm the project is active.');
+  $('authView').classList.remove('hidden');
+ }
+}
 </script></body></html>
